@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>影词英语（YingCi）— 产品设计与功能快照 v1.1.2</title>
+  <meta name="description" content="影词英语（yingci.cc）官方产品设计与功能快照：云盘直连看剧、AI语境精读与同步发音、单句盲听、原声视频切片复习、L1-L4十二种渐进题型与FSRS单单词记忆曲线。" />
+  <style>
+    :root {
+      --bg: #f5f8ff;
+      --surface: #ffffff;
+      --text: #122a57;
+      --muted: #5a6b86;
+      --primary: #1462f3;
+      --primary-soft: rgba(20, 98, 243, 0.08);
+      --border: rgba(18, 42, 87, 0.08);
+      --shadow: 0 12px 32px rgba(18, 42, 87, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 320px, #f8faff 100%);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header.hero {
+      padding: 56px 0 40px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 auto 14px;
+      max-width: 780px;
+      font-size: clamp(28px, 4.5vw, 44px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0 auto 28px;
+      max-width: 680px;
+      font-size: 16px;
+      color: var(--muted);
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(20, 98, 243, 0.26);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn:hover { transform: translateY(-1px); }
+
+    .section {
+      padding: 36px 0;
+    }
+    .section-head {
+      margin-bottom: 22px;
+    }
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .section-head h2 {
+      margin: 6px 0 8px;
+      font-size: clamp(22px, 3vw, 28px);
+      line-height: 1.3;
+    }
+    .section-head p {
+      margin: 0;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 18px;
+    }
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: zoom-in;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .shot-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgba(18, 42, 87, 0.12);
+    }
+    .shot-card img {
+      width: 100%;
+      aspect-ratio: 9 / 19.5;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 14px;
+      border: 1px solid rgba(18, 42, 87, 0.06);
+      background: #f0f4fc;
+      display: block;
+    }
+    .shot-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+    .shot-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 2px 0 0;
+      line-height: 1.45;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 32px 0 48px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer strong { color: var(--text); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 18, 38, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 999;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: min(92vw, 430px);
+      max-height: 90vh;
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="badge">产品原创设计快照 · v1.1.2 · 2026-12-07</div>
+      <h1>影词英语（YingCi）</h1>
+      <p class="subtitle">
+        把你喜欢的每一部美剧和电影，变成真正长在脑子里的英语语料库。<br />
+        云盘直连看剧 · AI 语境精读与同步发音 · 单句盲听 · 原声切片复习 · FSRS 单单词专属记忆曲线
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://yingci.cc" target="_blank" rel="noopener">立即访问 yingci.cc</a>
+        <a class="btn btn-secondary" href="#section-1">浏览全部界面快照（22 张）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="section-1" class="section">
+      <div class="section-head">
+        <div class="section-kicker">01 · Cloud Library &amp; Smart Subtitles</div>
+        <h2>个人云盘直连与全网帧率级字幕匹配</h2>
+        <p>直连个人网盘在线播放高清原片，首页记录精确续播进度与上次停留台词；自动解析季集与帧率（如 23.976fps），聚合多源字幕库一键匹配并归档。</p>
+      </div>
+      <div class="grid">
+        <figure class="shot-card"><img src="./images/01-home-continue.jpg" alt="首页续播" loading="lazy" /><figcaption><p class="shot-title">首页续播与记忆追踪</p><p class="shot-desc">专属片库进度、经典台词摘录与今日待复习入口。</p></figcaption></figure>
+        <figure class="shot-card"><img src="./images/02-cloud-library.png" alt="云盘片库" loading="lazy" /><figcaption><p class="shot-title">个人云盘片库直连</p><p class="shot-desc">无需本地下载，直接在线浏览整季 MKV/MP4 剧集。</p></figcaption></figure>
+        <figure class="shot-card"><img src="./images/03-subtitle-match.png" alt="字幕智能匹配" loading="lazy" /><figcaption><p class="shot-title">全网多源智能匹配字幕</p><p class="shot-desc">自动识别帧率与季集，综合评分一键下载并应用。</p></figcaption></figure>
+        <figure class="shot-card"><img src="./images/04-subtitle-library.png" alt="字幕目录管理" loading="lazy" /><figcaption><p class="shot-title">云盘字幕归档与切换</p><p class="shot-desc">整季字幕自动归档，支持手动上传与秒级切换。</p></figcaption></figure>
+      </div>
+    </section>
+
+    <section id="section-2" class="section">
+      <div class="section-head">
+        <div class="section-kicker">02 · Immersive Reading &amp; Blind Listening</div>
+        <h2>沉浸式精读、点词同步发音与单句盲听</h2>
+        <p>可调高斯模糊遮罩遮挡原画硬字幕；AI 自动标出地道短语；点词即查并在等待 AI 解析的同时自动播报标准读音；一键隐藏字幕进入声波盲听精练。</p>
+      </div>
+      <div class="grid">
+        <figure class="shot-card"><img src="./images/05-player-phrase-highlight.png" alt="短语高亮与硬字幕遮罩" loading="lazy" /><figcaption><p class="shot-title">硬字幕遮罩 + AI 短语高亮</p><p class="shot-desc">柔和模糊内嵌中字，自动高亮地道短语与固定搭配。</p></figcaption></figure>
+        <figure class="shot-card"><img src="./images/06-player-ai-lookup.png" alt="AI语境精析" loading="lazy" /><figcaption><p class="shot-title">点词即查 + 同步播报读音</p><p class="shot-desc">结合当前台词的释义、语境、翻译、助记与自动发音。</p></figcaption></figure>
+        <figure class="shot-card"><img src="./images/07-player-blind-hearing.png" alt="单句盲听训练" loading="lazy" /><figcaption><p class="shot-title">单句盲听训练模式</p><p class="shot-desc">隐藏字幕纯听原声，实时音频波形可视化反馈。</p></figcaption></figure>
+        <figure class="shot-card"><img src="./images/08-player-listening-settings.png" alt="精听参数设置" loading="lazy" /><figcaption><p class="shot-title">精细化精听设置</p><p class="shot-desc">单句循环次数、重播间隔、盲听前 N 次隐藏与倍速。</p></figcaption></figure>
+        <figure class="shot-card"><img src="./images/09-player-lookup-settings.png" alt="查词与发音设置" loading="lazy" /><figcaption><p class="shot-title">查词与音节标注设置</p><p class="shot-desc">自定义单词/句子发音次数与中圆点音节标注。</p></figcaption></figure>
+      </div>
+    </section>
+
+    <section id="section-3" class="section">
+      <div class="section-head">
+        <div class="section-kicker">03 · Native Video Clips &amp; 12 Progressive Quiz Modes</div>
+        <h2>原声视频切片复习 + L1~L4 十二种渐进题型</h2>
+        <p>收藏生词自动截取对应台词原声片段；内置 L1~L4 共 12 种测验题型，随掌握度自动升级难度，从看片辨义到原声听写全面打通听说读写。</p>
+      </div>
+      <div class="grid">
+        <figure class="shot-card"><img src="./images/10-quiz-config-12modes.png" alt="12种渐进题型" loading="lazy" /><figcaption><p class="shot-title">FSRS 智能渐进难度出题</p><p class="shot-desc">L1~L4 共 12 种题型，自动匹配当前记忆深度。</p></figcaption></figure>
+        <figure class="shot-card"><img src="./images/11-quiz-clip-to-meaning.png" alt="L3看片辨义" loading="lazy" /><figcaption><p class="shot-title">L3 看片辨义</p><p class="shot-desc">直接播放收藏时的原声美剧片段选词义。</p></figcaption></figure>
+        <figure class="shot-card"><img src="./images/12-quiz-native-dictation.png" alt="L4原声听写" loading="lazy" /><figcaption><p class="shot-title">L4 原声听写</p><p class="shot-desc">看原声片段、听原句台词并拼出目标词。</p></figcaption></figure>
+        <figure class="shot-card"><img src="./images/13-quiz-context-cloze.png" alt="L1语境选词" loading="lazy" /><figcaption><p class="shot-title">L1 语境选词</p><p class="shot-desc">基于真实追剧原句出题，告别孤立背词。</p></figcaption></figure>
+        <figure class="shot-card"><img src="./images/14-quiz-meaning-to-audio.png" alt="L2看义选音" loading="lazy" /><figcaption><p class="shot-title">L2 看义选音</p><p class="shot-desc">绕过文字拼写，直接建立语义与声音连接。</p></figcaption></figure>
+        <figure class="shot-card"><img src="./images/15-quiz-sentence-audio.png" alt="L3听句辨义" loading="lazy" /><figcaption><p class="shot-title">L3 听句辨义</p><p class="shot-desc">纯听整句例句发音快速反应词义。</p></figcaption></figure>
+        <figure class="shot-card"><img src="./images/16-quiz-answer-inquiry.png" alt="复习答案页一" loading="lazy" /><figcaption><p class="shot-title">答案页：原声复现与反馈</p><p class="shot-desc">音节标注、AI 助记、原声切片回放与难易反馈。</p></figcaption></figure>
+        <figure class="shot-card"><img src="./images/17-quiz-answer-spare.png" alt="复习答案页二" loading="lazy" /><figcaption><p class="shot-title">答案页：单单词曲线直达</p><p class="shot-desc">随时切换查看该词实时记忆率与历次复习记录。</p></figcaption></figure>
+      </div>
+    </section>
+
+    <section id="section-4" class="section">
+      <div class="section-head">
+        <div class="section-kicker">04 · FSRS Memory Engine &amp; Personal Model</div>
+        <h2>FSRS 记忆仪表盘、单单词专属曲线与个性化参数训练</h2>
+        <p>新一代开源智能间隔重复算法，为每一个单词独立建立可追踪的记忆曲线；样本达标后可基于真实复习记录一键训练只属于你大脑的个性化参数。</p>
+      </div>
+      <div class="grid">
+        <figure class="shot-card"><img src="./images/18-fsrs-dashboard-overview.png" alt="FSRS记忆仪表盘" loading="lazy" /><figcaption><p class="shot-title">记忆仪表盘一屏总览</p><p class="shot-desc">平均记忆率、趋势曲线与复习节奏柱线图。</p></figcaption></figure>
+        <figure class="shot-card"><img src="./images/19-fsrs-structure-feedback.png" alt="记忆结构与反馈分布" loading="lazy" /><figcaption><p class="shot-title">记忆结构与反馈分布</p><p class="shot-desc">全库掌握度分层与回忆难易占比分析。</p></figcaption></figure>
+        <figure class="shot-card"><img src="./images/20-fsrs-word-memory-curve.png" alt="单单词专属记忆曲线" loading="lazy" /><figcaption><p class="shot-title">单单词独立记忆曲线</p><p class="shot-desc">深度追踪每个词的遗忘衰减与历次复习节点。</p></figcaption></figure>
+        <figure class="shot-card"><img src="./images/21-fsrs-daily-detail.png" alt="每日复习明细" loading="lazy" /><figcaption><p class="shot-title">每日复习明细</p><p class="shot-desc">按记忆率排序查看当日全部待复习与已完成词汇。</p></figcaption></figure>
+        <figure class="shot-card"><img src="./images/22-fsrs-personal-optimizer.png" alt="专属模型训练" loading="lazy" /><figcaption><p class="shot-title">专属 FSRS 模型训练</p><p class="shot-desc">基于真实复习记录一键优化个性化记忆参数。</p></figcaption></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>影词英语（YingCi）</strong> · <a href="https://yingci.cc" target="_blank" rel="noopener" style="color: var(--primary); text-decoration: none;">https://yingci.cc</a><br />
+      Product Design &amp; Feature Snapshot <strong>v1.1.2</strong> · Archived on <strong>2026-12-07</strong> · All Rights Reserved.
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <img id="lightbox-img" src="" alt="预览大图" />
+  </div>
+
+  <script>
+    const lb = document.getElementById('lightbox')
+    const lbImg = document.getElementById('lightbox-img')
+    document.querySelectorAll('.shot-card img').forEach((img) => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src
+        lbImg.alt = img.alt
+        lb.classList.add('open')
+      })
+    })
+    lb.addEventListener('click', () => lb.classList.remove('open'))
+  </script>
+</body>
+</html>
